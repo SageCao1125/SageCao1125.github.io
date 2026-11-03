@@ -10,6 +10,16 @@ var allPublications = null;
 var allTopicsLink = null;
 var allTopics = [];
 
+function getSelectedPublications() {
+  return allPublications.toArray().filter(function (publication) {
+    return publication.getAttribute("data-selected") === "true";
+  }).sort(function (a, b) {
+    var orderA = Number(a.getAttribute("data-selected-order") || Infinity);
+    var orderB = Number(b.getAttribute("data-selected-order") || Infinity);
+    return orderA - orderB;
+  });
+}
+
 function publicationBySelected() {
   document.getElementById("publication-by-selected").classList.add("selected-btn");
   document.getElementById("publication-by-date").classList.remove("selected-btn");
@@ -26,12 +36,9 @@ function publicationBySelected() {
 
   var scrollY = window.scrollY || window.pageYOffset || 0;
   $("#main-pub-card-container").html("");
-  for (var pubId = 0; pubId < allPublications.length; pubId++) {
-    var pub = $(allPublications[pubId]);
-    if (pub.data("selected") == true) {
-      $("#main-pub-card-container").append(pub);
-    }
-  }
+  getSelectedPublications().forEach(function (publication) {
+    $("#main-pub-card-container").append(publication);
+  });
   if (scrollY > 0) {
     window.scrollTo(0, scrollY);
   }
@@ -165,10 +172,8 @@ function initPublications() {
   var container = $("#main-pub-card-container");
   var scrollY = window.scrollY || window.pageYOffset || 0;
   container.empty();
-  allPublications.each(function () {
-    if ($(this).data("selected") == true) {
-      container.append(this);
-    }
+  getSelectedPublications().forEach(function (publication) {
+    container.append(publication);
   });
 
   if (scrollY > 0) {
