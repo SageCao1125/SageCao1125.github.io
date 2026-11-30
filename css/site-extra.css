@@ -56,6 +56,148 @@ html.site-loading #footer {
   justify-content: space-between;
 }
 
+.mentoring {
+  padding-block: 64px 60px;
+  scroll-margin-top: 72px;
+  background: #fafafa;
+  border-block: 1px solid #e8e8e8;
+}
+
+.mentoring-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.mentoring-heading h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mentoring-heading p {
+  max-width: 245px;
+  margin: 0;
+  color: #565b60;
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+.mentoring-list,
+.mentoring-papers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mentoring-entry {
+  padding-bottom: 20px;
+}
+
+.mentoring-entry + .mentoring-entry {
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.mentoring-entry:last-child {
+  padding-bottom: 0;
+}
+
+.mentoring-person {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mentoring-person h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mentoring-person h3 a {
+  text-decoration: underline;
+  text-decoration-color: #a5aaaf;
+  text-underline-offset: 4px;
+}
+
+.mentoring-person h3 a:hover,
+.mentoring-person h3 a:focus-visible {
+  color: #1268a9;
+  text-decoration-color: currentColor;
+}
+
+.mentoring-person time,
+.mentoring-venue {
+  color: #565b60;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+}
+
+.mentoring-person time {
+  font-variant-numeric: tabular-nums;
+}
+
+.mentoring-affiliation {
+  margin: 3px 0 9px;
+  color: #565b60;
+  font-size: 14px;
+}
+
+.mentoring-papers {
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+}
+
+.mentoring-papers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+
+.mentoring-papers li + li {
+  margin-top: 5px;
+}
+
+.mentoring-papers a {
+  color: #1268a9;
+  text-decoration: none;
+}
+
+.mentoring-papers a.mentoring-venue {
+  color: #565b60;
+  text-decoration: underline;
+  text-decoration-color: #a5aaaf;
+  text-underline-offset: 3px;
+}
+
+.mentoring-papers a:hover,
+.mentoring-papers a:focus-visible {
+  color: #004777;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .mentoring {
+    padding-block: 40px;
+  }
+
+  .mentoring-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .mentoring-heading h2 {
+    font-size: 26px;
+  }
+}
+
 .portfolio,
 .portfolio p,
 .portfolio h4,
